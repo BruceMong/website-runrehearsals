@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAllPostSlugs, getPostBySlug, getStrapiImageUrl, formatDate } from "../../lib/strapi";
+
+export async function getStaticPaths() {
+  const slugs = await getAllPostSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const post = await getPostBySlug(slug);
+
+if (!post) {
+  return Astro.redirect("/blog");
+}
+---
+
+<BaseLayout
+  title={`${post.title} — Mon Site`}
+  description={post.excerpt}
+  ogImage={post.cover?.url ? getStrapiImageUrl(post.cover.url) : undefined}
+>
+  <article class="py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="/blog" class="inline-flex items-center text-sm text-gray-500 hover:text-primary mb-8 transition-colors">
+        &larr; Retour au blog
+      </a>
+
+      <header class="mb-8">
+        <time datetime={post.publishedAt} class="text-sm text-gray-500">
+          {formatDate(post.publishedAt)}
+        </time>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-bold font-heading text-gray-900 tracking-tight">
+          {post.title}
+        </h1>
+      </header>
+
+      {post.cover?.url && (
+        <img
+          src={getStrapiImageUrl(post.cover.url)}
+          alt={post.cover.alternativeText || post.title}
+          class="w-full rounded-xl mb-10"
+        />
+      )}
+
+      <div class="prose prose-lg max-w-none" set:html={post.content} />
+    </div>
+  </article>
+</BaseLayout>

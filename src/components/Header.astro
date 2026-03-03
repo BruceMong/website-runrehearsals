@@ -1,0 +1,60 @@
+---
+const navLinks = [
+  { href: "/", label: "Accueil" },
+  { href: "/blog", label: "Blog" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold text-primary font-heading">
+      Mon Site
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden sm:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              "text-sm font-medium transition-colors hover:text-primary",
+              currentPath === link.href ? "text-primary" : "text-gray-600",
+            ]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile hamburger (CSS-only) -->
+    <label for="mobile-menu" class="sm:hidden cursor-pointer p-2" aria-label="Menu">
+      <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </label>
+  </nav>
+
+  <!-- Mobile menu (CSS-only toggle) -->
+  <input type="checkbox" id="mobile-menu" class="hidden peer" />
+  <div class="sm:hidden hidden peer-checked:block border-t border-gray-200 bg-white">
+    <ul class="px-4 py-3 space-y-2">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              "block py-2 text-sm font-medium transition-colors hover:text-primary",
+              currentPath === link.href ? "text-primary" : "text-gray-600",
+            ]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>

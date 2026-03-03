@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import BlogCard from "../components/BlogCard.astro";
+import { getAllPosts } from "../lib/strapi";
+
+const posts = await getAllPosts();
+const latestPosts = posts.slice(0, 3);
+---
+
+<BaseLayout title="Accueil — Mon Site">
+  <Hero
+    title="Bienvenue sur Mon Site"
+    subtitle="Votre partenaire de confiance pour tous vos besoins."
+    ctaText="Découvrir le blog"
+    ctaHref="/blog"
+  />
+
+  {latestPosts.length > 0 && (
+    <section class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-bold font-heading text-gray-900 mb-8">
+          Derniers articles
+        </h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {latestPosts.map((post) => (
+            <BlogCard
+              title={post.title}
+              slug={post.slug}
+              excerpt={post.excerpt}
+              publishedAt={post.publishedAt}
+              coverUrl={post.cover?.url}
+              coverAlt={post.cover?.alternativeText ?? undefined}
+            />
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href="/blog"
+            class="inline-flex items-center text-primary font-medium hover:underline"
+          >
+            Voir tous les articles &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import { getStrapiImageUrl, formatDate } from "../lib/strapi";
+
+interface Props {
+  title: string;
+  slug: string;
+  excerpt: string;
+  publishedAt: string;
+  coverUrl?: string;
+  coverAlt?: string;
+}
+
+const { title, slug, excerpt, publishedAt, coverUrl, coverAlt } = Astro.props;
+---
+
+<article class="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+  <a href={`/blog/${slug}`} class="block">
+    {coverUrl && (
+      <div class="aspect-video overflow-hidden bg-gray-100">
+        <img
+          src={getStrapiImageUrl(coverUrl)}
+          alt={coverAlt || title}
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          loading="lazy"
+        />
+      </div>
+    )}
+    <div class="p-5">
+      <time datetime={publishedAt} class="text-sm text-gray-500">
+        {formatDate(publishedAt)}
+      </time>
+      <h2 class="mt-2 text-lg font-semibold font-heading text-gray-900 group-hover:text-primary transition-colors">
+        {title}
+      </h2>
+      <p class="mt-2 text-sm text-gray-600 line-clamp-3">
+        {excerpt}
+      </p>
+    </div>
+  </a>
+</article>
